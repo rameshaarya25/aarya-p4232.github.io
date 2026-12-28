@@ -64,6 +64,11 @@
                     <button class="outline-btn" onclick="toggleDisplay('sem1Result')">View Sem 1 Result</button>
                     <img id="sem1Result" src="sem1_result.png" alt="Semester 1 Result" class="cert-img">
                 </div>
+                <div class="ach-box">
+                    <p>Semester 2 Result</p>
+                    <button class="outline-btn" onclick="toggleDisplay('sem2Result')">View Sem 2 Result</button>
+                    <img id="sem2Result" src="sem2_result.png.jpeg" alt="Semester 2 Result" class="cert-img">
+                </div>
             </div>
         </section>
 
@@ -81,16 +86,15 @@
                     <img id="certMat" src="matlab_cert.png" alt="MATLAB Certificate" class="cert-img">
                 </div>
                 <div class="ach-box">
-    <p>Artificial Intelligence Course</p>
-    <button class="outline-btn" onclick="toggleDisplay('certAI')">
-        View AI Certificate
-    </button>
-
-    <img id="certAI"
-         src="AI certificate.png"
-         alt="Artificial Intelligence Course Certificate"
-         class="cert-img">
-</div>
+                    <p>Artificial Intelligence Course</p>
+                    <button class="outline-btn" onclick="toggleDisplay('certAI')">View AI Certificate</button>
+                    <img id="certAI" src="AI certificate.png" alt="Artificial Intelligence Course Certificate" class="cert-img">
+                </div>
+                <div class="ach-box">
+                    <p>Robotics Course (MyCaptain)</p>
+                    <button class="outline-btn" onclick="toggleDisplay('certRobotics')">View Robotics Certificate</button>
+                    <img id="certRobotics" src="robotics_cert.jpg.jpeg" alt="MyCaptain Robotics Course Certificate" class="cert-img">
+                </div>
             </div>
         </section>
 
@@ -131,6 +135,8 @@
             <div class="project-grid">
                 <div class="project-tile">Library Management System</div>
                 <div class="project-tile">Restaurant Billing System</div>
+                <div class="project-tile">Flight Price Analyser</div>
+                <div class="project-tile">Stock Market Intelligence</div>
             </div>
         </section>
 
@@ -147,7 +153,6 @@
     <script>
         function toggleDisplay(id) {
             const el = document.getElementById(id);
-            // This ensures smooth toggling between hidden and block
             if (el.style.display === "block") {
                 el.style.display = "none";
             } else {
