@@ -144,7 +144,7 @@ h2 i {
     font-size: 1.05rem;
 }
 
-/* --- Academic & Achievement Grids --- */
+/* --- Academic Grid --- */
 .achievement-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -173,7 +173,99 @@ h2 i {
     margin: 0 0 14px;
 }
 
-/* --- IMAGE STYLING (For Marksheets & Results) --- */
+/* --- Certification Milestone Timeline --- */
+.cert-timeline {
+    position: relative;
+    margin-top: 24px;
+    padding-left: 34px;
+}
+
+.cert-timeline::before {
+    content: "";
+    position: absolute;
+    left: 11px;
+    top: 6px;
+    bottom: 6px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent-color), rgba(99, 102, 241, 0.15));
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.milestone-dot {
+    position: absolute;
+    left: -30px;
+    top: 24px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--bg-color);
+    border: 2.5px solid var(--accent-text);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.18);
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.timeline-item:hover .milestone-dot {
+    background: var(--accent-color);
+    transform: scale(1.2);
+}
+
+.timeline-content {
+    background: var(--surface-inner);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px 22px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.timeline-item:hover .timeline-content {
+    border-color: rgba(165, 180, 252, 0.45);
+    transform: translateX(4px);
+}
+
+.cert-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+.cert-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    border: 1px solid rgba(165, 180, 252, 0.25);
+    color: var(--accent-text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+}
+
+.cert-info h3 {
+    margin: 0 0 4px;
+    font-size: 1rem;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.cert-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--muted-text);
+}
+
+.timeline-content .outline-btn {
+    width: auto;
+    padding: 8px 18px;
+}
+
+/* --- IMAGE STYLING (For Marksheets, Certificates & Rough Demos) --- */
 .cert-img {
     display: none; /* Hidden initially */
     width: 100%;
@@ -193,6 +285,11 @@ h2 i {
     cursor: pointer;
     font-size: 0.88rem;
     font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
     transition: all 0.2s ease;
 }
 
@@ -234,6 +331,13 @@ h2 i {
     background: var(--accent-soft);
     border-color: var(--accent-text);
     color: #ffffff;
+}
+
+.small-btn {
+    width: auto;
+    padding: 8px 14px;
+    font-size: 0.8rem;
+    box-shadow: none;
 }
 
 /* --- Lists & Details --- */
@@ -282,7 +386,7 @@ h2 i {
     font-weight: 700;
 }
 
-/* --- Skills & Projects --- */
+/* --- Skills --- */
 .skills-wrapper {
     display: flex;
     flex-wrap: wrap;
@@ -311,28 +415,49 @@ h2 i {
     margin: 0;
 }
 
+/* --- Projects --- */
 .project-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 14px;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 18px;
 }
 
 .project-tile {
     background: var(--surface-inner);
     color: var(--text-color);
-    padding: 20px 16px;
-    border-radius: 10px;
+    padding: 22px;
+    border-radius: 12px;
     border: 1px solid var(--border-color);
-    text-align: center;
-    font-weight: 500;
-    transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
 .project-tile:hover {
-    background: var(--accent-soft);
     border-color: rgba(165, 180, 252, 0.5);
-    color: #ffffff;
     transform: translateY(-2px);
+}
+
+.project-tile h3 {
+    margin: 0 0 8px;
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.project-desc {
+    margin: 0 0 18px;
+    font-size: 0.9rem;
+    color: var(--muted-text);
+    line-height: 1.55;
+}
+
+.project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: auto;
 }
 
 /* --- Contact --- */
@@ -379,5 +504,13 @@ h2 i {
 
     .tagline {
         font-size: 0.76rem;
+    }
+
+    .cert-timeline {
+        padding-left: 28px;
+    }
+
+    .milestone-dot {
+        left: -24px;
     }
 }
