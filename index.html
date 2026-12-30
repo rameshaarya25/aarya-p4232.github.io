@@ -10,243 +10,136 @@
 <body>
 
     <nav>
-        <div class="nav-links">
-            <a href="#about">About</a>
-            <a href="#academics">Academics</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#contact">Contact</a>
+        <div class="nav-inner">
+            <a href="#top" class="brand">AP<span>.</span></a>
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#projects">Projects</a>
+                <a href="#skills">Skills</a>
+                <a href="#achievements">Certifications</a>
+                <a href="#academics">Academics</a>
+                <a href="#contact">Contact</a>
+            </div>
         </div>
     </nav>
 
-    <header class="hero">
+    <header id="top" class="hero">
         <div class="hero-content">
+            <p class="status-pill"><span class="status-dot"></span> Third-Year Engineering · SAKEC</p>
             <h1>Aarya <span class="accent-text">Pokharkar</span></h1>
-            <p class="tagline">AI & Data Science | First-Year Engineering at SAKEC</p>
+            <p class="tagline">AI &amp; Data Science undergraduate building practical data dashboards, machine learning tools, and clean web interfaces.</p>
             <div class="hero-btns">
-                <button class="primary-btn" onclick="document.getElementById('about').scrollIntoView();">Explore Portfolio</button>
+                <a href="#projects" class="primary-btn">
+                    <i class="fas fa-arrow-down"></i> View Projects
+                </a>
+                <a href="#contact" class="ghost-btn">
+                    Get in Touch
+                </a>
             </div>
         </div>
     </header>
 
-    <div class="container">
+    <main class="container">
 
-        <section id="about" class="card">
-            <h2><i class="fas fa-user-graduate"></i> About Me</h2>
-            <p>19-year-old student at Shah and Anchor Kutchhi Engineering College, dedicated to mastering the intersection of human logic and machine intelligence.</p>
-            
-            <button class="toggle-btn" onclick="toggleDisplay('eduDetails')">View Academic Path</button>
-            <div id="eduDetails" class="hidden-content">
-                <div class="edu-item">
-                    <p><strong>10th Grade:</strong> Udayachal High School <span class="score">91%</span></p>
+        <!-- 01. ABOUT & GOALS -->
+        <section id="about" class="section-block">
+            <div class="section-heading">
+                <span class="section-label">01 / Profile</span>
+                <h2>
+                    <span class="section-icon"><i class="fas fa-user-graduate"></i></span>
+                    About Me
+                </h2>
+            </div>
+
+            <div class="two-col-grid">
+                <div class="panel">
+                    <h3>Background</h3>
+                    <p>
+                        I am a 19-year-old third-year Artificial Intelligence &amp; Data Science engineering student at
+                        Shah and Anchor Kutchhi Engineering College (SAKEC), driven by a strong interest in turning raw
+                        data into practical, interactive tools. Through hands-on projects—such as deploying live
+                        <strong>Streamlit</strong> dashboards for Indian domestic flight fare analysis and NSE stock
+                        market tracking—I have built experience working across <strong>Python</strong>,
+                        <strong>Pandas</strong>, <strong>Plotly</strong>, and <strong>GitHub</strong> deployment workflows.
+                    </p>
+                    <p style="margin-top: 14px;">
+                        Alongside my core coursework, I have expanded my foundation through certifications in
+                        Data Structures &amp; Algorithms (Java), Robotics, AI, MATLAB, and C programming. Outside of
+                        code, my background in debating and martial arts has sharpened my communication, discipline, and
+                        structured problem-solving—qualities I bring to every technical team and project I work on.
+                    </p>
+                    <div class="inline-actions">
+                        <button class="ghost-btn small-btn" onclick="toggleDisplay('eduDetails')">
+                            <i class="fas fa-graduation-cap"></i> Academic Path
+                        </button>
+                        <button class="ghost-btn small-btn" onclick="toggleDisplay('interestList')">
+                            <i class="fas fa-lightbulb"></i> Interests
+                        </button>
+                    </div>
+
+                    <div id="eduDetails" class="hidden-content">
+                        <div class="edu-item">
+                            <span><strong>10th Grade</strong> · Udayachal High School</span>
+                            <span class="score">91%</span>
+                        </div>
+                        <div class="edu-item">
+                            <span><strong>12th Grade</strong> · Matunga Pioneer College</span>
+                            <span class="score">71%</span>
+                        </div>
+                    </div>
+
+                    <div id="interestList" class="hidden-content">
+                        <ul class="custom-list">
+                            <li>Communication &amp; Debating</li>
+                            <li>Keen Martial Artist</li>
+                            <li>Logical Thinking &amp; Problem Solving</li>
+                        </ul>
+                    </div>
                 </div>
-                <div class="edu-item">
-                    <p><strong>12th Grade:</strong> Matunga Pioneer College <span class="score">71%</span></p>
+
+                <div class="panel">
+                    <h3>Career Goals</h3>
+                    <p>My goal is to bridge the gap between complex data and practical human solutions. I aim to master Machine Learning architectures and contribute to open-source AI projects that impact global accessibility.</p>
                 </div>
             </div>
         </section>
 
-        <section id="academics" class="card">
-            <h2><i class="fas fa-file-invoice"></i> Academic Marksheets & Results</h2>
-            <div class="achievement-grid">
-                <div class="ach-box">
-                    <p>10th Grade Marksheet</p>
-                    <button class="outline-btn" onclick="toggleDisplay('mark10')">View 10th Marksheet</button>
-                    <img id="mark10" src="10th_marksheet.png" alt="10th Marksheet" class="cert-img">
-                </div>
-                <div class="ach-box">
-                    <p>12th Grade Marksheet</p>
-                    <button class="outline-btn" onclick="toggleDisplay('mark12')">View 12th Marksheet</button>
-                    <img id="mark12" src="12th_marksheet.png" alt="12th Marksheet" class="cert-img">
-                </div>
-                <div class="ach-box">
-                    <p>Semester 1 Result</p>
-                    <button class="outline-btn" onclick="toggleDisplay('sem1Result')">View Sem 1 Result</button>
-                    <img id="sem1Result" src="sem1_result.png" alt="Semester 1 Result" class="cert-img">
-                </div>
-                <div class="ach-box">
-                    <p>Semester 2 Result</p>
-                    <button class="outline-btn" onclick="toggleDisplay('sem2Result')">View Sem 2 Result</button>
-                    <img id="sem2Result" src="sem2_result.png.jpeg" alt="Semester 2 Result" class="cert-img">
-                </div>
+        <!-- 02. PROJECTS -->
+        <section id="projects" class="section-block">
+            <div class="section-heading">
+                <span class="section-label">02 / Featured Work</span>
+                <h2>
+                    <span class="section-icon"><i class="fas fa-code-branch"></i></span>
+                    Projects
+                </h2>
             </div>
-        </section>
 
-        <section id="achievements" class="card">
-            <h2><i class="fas fa-award"></i> Certifications &amp; Milestones</h2>
-
-            <div class="cert-timeline">
-
-                <div class="timeline-item">
-                    <div class="milestone-dot"></div>
-                    <div class="timeline-content">
-                        <div class="cert-header">
-                            <div class="cert-icon"><i class="fas fa-code"></i></div>
-                            <div class="cert-info">
-                                <h3>Data Structures &amp; Algorithms using Java</h3>
-                                <span class="cert-meta">Infosys Springboard · Nov 2026</span>
-                            </div>
-                        </div>
-                        <button class="outline-btn" onclick="toggleDisplay('certDSA')">View Certificate</button>
-                        <img id="certDSA" src="DSA_java.png" alt="Infosys Springboard DSA using Java Certificate" class="cert-img">
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="milestone-dot"></div>
-                    <div class="timeline-content">
-                        <div class="cert-header">
-                            <div class="cert-icon"><i class="fas fa-robot"></i></div>
-                            <div class="cert-info">
-                                <h3>Robotics Course</h3>
-                                <span class="cert-meta">MyCaptain · Oct 2026</span>
-                            </div>
-                        </div>
-                        <button class="outline-btn" onclick="toggleDisplay('certRobotics')">View Certificate</button>
-                        <img id="certRobotics" src="robotics_cert.jpg.jpeg" alt="MyCaptain Robotics Course Certificate" class="cert-img">
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="milestone-dot"></div>
-                    <div class="timeline-content">
-                        <div class="cert-header">
-                            <div class="cert-icon"><i class="fas fa-brain"></i></div>
-                            <div class="cert-info">
-                                <h3>Artificial Intelligence Course</h3>
-                                <span class="cert-meta">Course Certification</span>
-                            </div>
-                        </div>
-                        <button class="outline-btn" onclick="toggleDisplay('certAI')">View Certificate</button>
-                        <img id="certAI" src="AI certificate.png" alt="Artificial Intelligence Course Certificate" class="cert-img">
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="milestone-dot"></div>
-                    <div class="timeline-content">
-                        <div class="cert-header">
-                            <div class="cert-icon"><i class="fas fa-chart-line"></i></div>
-                            <div class="cert-info">
-                                <h3>MATLAB Course (2 Hours)</h3>
-                                <span class="cert-meta">MathWorks</span>
-                            </div>
-                        </div>
-                        <button class="outline-btn" onclick="toggleDisplay('certMat')">View Certificate</button>
-                        <img id="certMat" src="matlab_cert.png" alt="MATLAB Certificate" class="cert-img">
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="milestone-dot"></div>
-                    <div class="timeline-content">
-                        <div class="cert-header">
-                            <div class="cert-icon"><i class="fas fa-certificate"></i></div>
-                            <div class="cert-info">
-                                <h3>IIT Bombay Spoken Tutorial (C)</h3>
-                                <span class="cert-meta">IIT Bombay</span>
-                            </div>
-                        </div>
-                        <button class="outline-btn" onclick="toggleDisplay('certC')">View Certificate</button>
-                        <img id="certC" src="c_cert.png" alt="C Certificate" class="cert-img">
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <section class="card">
-            <h2><i class="fas fa-lightbulb"></i> Interests</h2>
-            <button class="toggle-btn" onclick="toggleDisplay('interestList')">Personal Interests</button>
-            <div id="interestList" class="hidden-content">
-                <ul class="custom-list">
-                    <li>Communication & Debating</li>
-                    <li>Keen Martial Artist</li>
-                    <li>Logical Thinking & Problem Solving</li>
-                </ul>
-            </div>
-        </section>
-
-        <section id="skills" class="card">
-            <h2><i class="fas fa-tools"></i> Technical Toolkit</h2>
-            <div class="skills-wrapper">
-                <div class="skill-category">
-                    <h3>Programming</h3> 
-                    <p>Basics of C, C++, Python, Java, Web Development</p>
-                </div>
-                <div class="skill-category">
-                    <h3>Creative Design</h3>
-                    <p>AutoCAD, Tinkercad, Canva, MATLAB</p>
-                </div>
-            </div>
-        </section>
-
-        <section id="goals" class="card">
-            <h2>Career Goals</h2>
-            <p>My goal is to bridge the gap between complex data and practical human solutions. I aim to master Machine Learning architectures and contribute to open-source AI projects that impact global accessibility.</p>
-        </section>
-
-        <section id="projects" class="card">
-            <h2><i class="fas fa-project-diagram"></i> Projects</h2>
             <div class="project-grid">
-
-                <div class="project-tile">
+                <article class="project-tile">
+                    <div class="project-top">
+                        <span class="project-icon"><i class="fas fa-plane-departure"></i></span>
+                        <span class="project-tag">Streamlit · Plotly</span>
+                    </div>
                     <h3>Flight Price Analyser</h3>
-                    <p class="project-desc">Analyzes and compares flight fare trends across routes and dates.</p>
+                    <p class="project-desc">Analyzes and compares domestic flight fare trends across airlines, routes, stops, and booking windows with interactive visualizations.</p>
                     <div class="project-actions">
                         <a href="https://flight-prices-analyser-cnatvvtv9up3npztxggjpu.streamlit.app/" target="_blank" rel="noopener noreferrer" class="primary-btn small-btn">
                             <i class="fas fa-external-link-alt"></i> Live Demo
                         </a>
-                        <button class="outline-btn small-btn" onclick="toggleDisplay('demoFlight')">
-                            <i class="fas fa-play-circle"></i> Rough Demo
-                        </button>
-                        <a href="https://github.com/rameshaarya25/Flight-Prices-Analyser" target="_blank" rel="noopener noreferrer" class="outline-btn small-btn">
+                        <a href="https://github.com/rameshaarya25/Flight-Prices-Analyser" target="_blank" rel="noopener noreferrer" class="ghost-btn small-btn">
                             <i class="fab fa-github"></i> Code
                         </a>
+                        <button class="ghost-btn small-btn" onclick="toggleDisplay('demoFlight')">
+                            <i class="fas fa-play-circle"></i> Preview
+                        </button>
                     </div>
                     <img id="demoFlight" src="flight_demo.gif" alt="Flight Price Analyser Demo" class="cert-img">
-                </div>
+                </article>
 
-                <div class="project-tile">
-                    <h3>Stock Market Intelligence</h3>
-                    <p class="project-desc">Tracks stock movements and visualizes key market insights.</p>
-                    <div class="project-actions">
-                        <a href="https://stock-market-intelligence-9jqvedale5zegsbdjvjtf4.streamlit.app/" target="_blank" rel="noopener noreferrer" class="primary-btn small-btn">
-                            <i class="fas fa-external-link-alt"></i> Live Demo
-                        </a>
-                        <button class="outline-btn small-btn" onclick="toggleDisplay('demoStock')">
-                            <i class="fas fa-play-circle"></i> Rough Demo
-                        </button>
-                        <a href="https://github.com/rameshaarya25/Stock-Market-Intelligence" target="_blank" rel="noopener noreferrer" class="outline-btn small-btn">
-                            <i class="fab fa-github"></i> Code
-                        </a>
+                <article class="project-tile">
+                    <div class="project-top">
+                        <span class="project-icon"><i class="fas fa-chart-line"></i></span>
+                        <span class="project-tag">Streamlit · yfinance</span>
                     </div>
-                    <img id="demoStock" src="stock_demo.gif" alt="Stock Market Intelligence Demo" class="cert-img">
-                </div>
-
-            </div>
-        </section>
-
-        <section id="contact" class="card center">
-            <h2>Connect With Me</h2>
-            <div class="social-links">
-                <a href="https://github.com/rameshaarya25" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
-                <a href="mailto:ramesh.aarya25@sakec.ac.in"><i class="fas fa-envelope"></i></a>
-                <a href="https://www.linkedin.com/in/aarya-pokharkar-7b076a429?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i></a>
-            </div>
-        </section>
-
-    </div>
-
-    <script>
-        function toggleDisplay(id) {
-            const el = document.getElementById(id);
-            if (el.style.display === "block") {
-                el.style.display = "none";
-            } else {
-                el.style.display = "block";
-            }
-        }
-    </script>
-</body>
-</html>
+                    <h3>Stock Market Intelligence</h3>
+                    <p class="project-desc">Tracks 15 major NSE-listed Indian companies with moving averages, RSI, volatility analysis, and automated
