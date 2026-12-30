@@ -4,8 +4,674 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aarya Pokharkar | Portfolio</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <style>
+        :root {
+            --bg: #0c0e11;
+            --surface: #14171c;
+            --surface-hover: #1b1f26;
+            --border: rgba(255, 255, 255, 0.09);
+            --border-hover: rgba(255, 255, 255, 0.22);
+            --text: #f3f4f6;
+            --text-soft: #a1a1aa;
+            --text-muted: #71717a;
+            --accent: #34d399;
+            --accent-hover: #10b981;
+            --accent-soft: rgba(52, 211, 153, 0.12);
+            --accent-border: rgba(52, 211, 153, 0.28);
+            --radius-lg: 14px;
+            --radius-md: 9px;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.65;
+            color: var(--text);
+            background-color: var(--bg);
+            background-image: radial-gradient(ellipse 65% 40% at 50% -10%, rgba(52, 211, 153, 0.11), transparent 70%);
+            background-attachment: fixed;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a, a:visited, a:active {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* --- Navbar --- */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(12, 14, 17, 0.85);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-inner {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand {
+            font-weight: 700;
+            font-size: 1.15rem;
+            letter-spacing: -0.04em;
+            color: var(--text);
+        }
+
+        .brand span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--text-soft);
+            font-size: 0.86rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+        }
+
+        /* --- Hero --- */
+        .hero {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 100px 24px 80px;
+        }
+
+        .hero-content {
+            max-width: 680px;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--accent);
+            background: var(--accent-soft);
+            border: 1px solid var(--accent-border);
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin: 0 0 22px;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.6rem, 6vw, 4.4rem);
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            line-height: 1.06;
+            margin: 0;
+        }
+
+        .accent-text {
+            color: var(--accent);
+        }
+
+        .tagline {
+            font-size: 1.08rem;
+            color: var(--text-soft);
+            margin: 20px 0 32px;
+            max-width: 540px;
+        }
+
+        .hero-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        /* --- Main Sections --- */
+        .container {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 0 24px 80px;
+        }
+
+        .section-block {
+            padding: 64px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 0 0 28px;
+            font-size: 1.55rem;
+            font-weight: 600;
+            letter-spacing: -0.025em;
+            color: var(--text);
+        }
+
+        .section-title svg {
+            width: 22px;
+            height: 22px;
+            color: var(--accent);
+            flex-shrink: 0;
+        }
+
+        /* --- Buttons --- */
+        .btn-primary,
+        .btn-secondary {
+            appearance: none;
+            -webkit-appearance: none;
+            font-family: inherit;
+            font-size: 0.87rem;
+            font-weight: 600;
+            line-height: 1;
+            min-height: 40px;
+            padding: 0 18px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            white-space: nowrap;
+            transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+        }
+
+        .btn-primary svg,
+        .btn-secondary svg {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #052016 !important;
+            border: 1px solid var(--accent);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            border-color: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: var(--surface);
+            color: var(--text) !important;
+            border: 1px solid var(--border-hover);
+        }
+
+        .btn-secondary:hover {
+            background: var(--surface-hover);
+            border-color: rgba(255, 255, 255, 0.35);
+            transform: translateY(-1px);
+        }
+
+        .btn-sm {
+            min-height: 36px;
+            padding: 0 14px;
+            font-size: 0.82rem;
+        }
+
+        .btn-full {
+            width: 100%;
+            min-height: 38px;
+            font-size: 0.82rem;
+        }
+
+        /* --- About --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+        }
+
+        .panel h3 {
+            margin: 0 0 12px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .panel p {
+            margin: 0;
+            color: var(--text-soft);
+            font-size: 0.96rem;
+            line-height: 1.72;
+        }
+
+        .panel p + p {
+            margin-top: 14px;
+        }
+
+        .meta-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border);
+        }
+
+        .meta-label {
+            display: block;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            margin-bottom: 3px;
+        }
+
+        .meta-value {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        /* --- Skills --- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 26px;
+        }
+
+        .skill-box h3 {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent);
+            margin: 0 0 16px;
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .chip {
+            font-size: 0.86rem;
+            font-weight: 500;
+            color: var(--text);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            padding: 6px 14px;
+            border-radius: 8px;
+        }
+
+        /* --- Certifications --- */
+        .cert-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .cert-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 22px 24px;
+            transition: border-color 0.2s ease;
+        }
+
+        .cert-card:hover {
+            border-color: var(--border-hover);
+        }
+
+        .cert-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .cert-head-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .cert-head-left svg {
+            width: 20px;
+            height: 20px;
+            color: var(--accent);
+            flex-shrink: 0;
+        }
+
+        .cert-info h3 {
+            margin: 0 0 2px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .cert-info span {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        /* --- Academics --- */
+        .edu-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .edu-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 18px 22px;
+        }
+
+        .edu-row strong {
+            display: block;
+            font-size: 0.96rem;
+            color: var(--text);
+        }
+
+        .edu-row small {
+            color: var(--text-muted);
+            font-size: 0.84rem;
+        }
+
+        .score-badge {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--accent);
+            background: var(--accent-soft);
+            border: 1px solid var(--accent-border);
+            padding: 4px 12px;
+            border-radius: 999px;
+            flex-shrink: 0;
+        }
+
+        .marks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            align-items: start;
+        }
+
+        .mark-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .mark-card p {
+            margin: 0 0 14px;
+            font-weight: 500;
+            font-size: 0.94rem;
+            color: var(--text);
+        }
+
+        /* --- Toggleable Images (Always visible once .is-open is added) --- */
+        .media-wrap {
+            display: none;
+            margin-top: 16px;
+        }
+
+        .media-wrap.is-open {
+            display: block;
+        }
+
+        .media-wrap img {
+            display: block !important;
+            width: 100%;
+            max-width: 680px;
+            height: auto;
+            margin: 0 auto;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: #0f1215;
+        }
+
+        /* --- Interests --- */
+        .interests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+        }
+
+        .interest-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+        }
+
+        .interest-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .interest-head svg {
+            width: 20px;
+            height: 20px;
+            color: var(--accent);
+            flex-shrink: 0;
+        }
+
+        .interest-card h3 {
+            margin: 0;
+            font-size: 1.02rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .interest-card p {
+            margin: 0;
+            font-size: 0.92rem;
+            color: var(--text-soft);
+        }
+
+        /* --- Projects (Second-Last Section) --- */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+            align-items: start;
+        }
+
+        .project-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .project-card:hover {
+            border-color: var(--accent-border);
+            transform: translateY(-3px);
+        }
+
+        .project-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .project-top svg {
+            width: 24px;
+            height: 24px;
+            color: var(--accent);
+        }
+
+        .project-tag {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        .project-card h3 {
+            margin: 0 0 8px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .project-desc {
+            margin: 0 0 22px;
+            font-size: 0.94rem;
+            color: var(--text-soft);
+        }
+
+        .project-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        /* --- Contact --- */
+        .contact-section {
+            text-align: center;
+            padding-bottom: 36px;
+        }
+
+        .contact-section h2 {
+            margin: 0 0 10px;
+            font-size: 1.9rem;
+            font-weight: 600;
+        }
+
+        .contact-section p {
+            color: var(--text-soft);
+            margin: 0 0 26px;
+            font-size: 0.96rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+        }
+
+        .social-links a {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--surface);
+            border: 1px solid var(--border-hover);
+            color: var(--text-soft);
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+        }
+
+        .social-links a svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #052016;
+            transform: translateY(-2px);
+        }
+
+        /* --- Mobile --- */
+        @media (max-width: 820px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .nav-inner {
+                flex-direction: column;
+                padding: 12px 16px;
+                gap: 10px;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 0.8rem;
+            }
+
+            .hero {
+                padding: 64px 20px 56px;
+            }
+
+            .section-block {
+                padding: 48px 0;
+            }
+
+            .meta-row {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 <body>
 
@@ -14,11 +680,11 @@
             <a href="#top" class="brand">AP<span>.</span></a>
             <div class="nav-links">
                 <a href="#about">About</a>
-                <a href="#projects">Projects</a>
                 <a href="#skills">Skills</a>
-                <a href="#achievements">Certifications</a>
+                <a href="#certifications">Certifications</a>
                 <a href="#academics">Academics</a>
                 <a href="#interests">Interests</a>
+                <a href="#projects">Projects</a>
                 <a href="#contact">Contact</a>
             </div>
         </div>
@@ -28,13 +694,13 @@
         <div class="hero-content">
             <p class="status-pill"><span class="status-dot"></span> Third-Year Engineering · SAKEC</p>
             <h1>Aarya <span class="accent-text">Pokharkar</span></h1>
-            <p class="tagline">AI &amp; Data Science undergraduate focused on turning structured data into practical, well-engineered digital tools.</p>
+            <p class="tagline">AI &amp; Data Science student who likes building useful things with Python, data, and clean web interfaces.</p>
             <div class="hero-btns">
-                <a href="#projects" class="primary-btn">
-                    <i class="fas fa-arrow-down"></i>
-                    <span>View Projects</span>
+                <a href="#projects" class="btn-primary">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+                    <span>See My Projects</span>
                 </a>
-                <a href="#contact" class="ghost-btn">
+                <a href="#contact" class="btn-secondary">
                     <span>Get in Touch</span>
                 </a>
             </div>
@@ -43,156 +709,64 @@
 
     <main class="container">
 
-        <!-- 01. ABOUT ME (No projects or personal interests mentioned) -->
+        <!-- ABOUT ME -->
         <section id="about" class="section-block">
-            <div class="section-heading">
-                <span class="section-label">01 / Profile</span>
-                <h2>
-                    <span class="icon-box section-icon"><i class="fas fa-user-graduate"></i></span>
-                    <span>About Me</span>
-                </h2>
-            </div>
+            <h2 class="section-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <span>About Me</span>
+            </h2>
 
-            <div class="two-col-grid">
+            <div class="about-grid">
                 <div class="panel">
-                    <h3>Background</h3>
+                    <h3>A little about me</h3>
                     <p>
-                        I am a 19-year-old third-year Artificial Intelligence &amp; Data Science engineering student at
-                        Shah and Anchor Kutchhi Engineering College (SAKEC), committed to building a strong foundation
-                        in computing, analytics, and problem-solving. My academic journey is centered on understanding
-                        how mathematical logic, programming, and modern software tools come together to solve real-world
-                        challenges reliably and efficiently.
+                        Hey, I’m Aarya—a 19-year-old third-year AI &amp; Data Science student at Shah and Anchor Kutchhi
+                        Engineering College (SAKEC) in Mumbai. I enjoy figuring out how things work under the hood and
+                        turning messy ideas into clean, working code.
                     </p>
-                    <p class="mt-14">
-                        Alongside my core engineering curriculum, I actively pursue structured coursework across
-                        data structures, artificial intelligence, robotics, and scientific computing—focusing on
-                        writing clean, maintainable code and continuously sharpening my technical depth.
+                    <p>
+                        Most of my time right now goes into learning core CS fundamentals, exploring machine learning,
+                        and getting better at writing software that actually makes sense to use. I like keeping things
+                        simple, learning by doing, and picking up new tools along the way.
                     </p>
-
-                    <div class="inline-actions">
-                        <button type="button" class="ghost-btn small-btn" onclick="toggleSection('eduDetails', this, 'Academic Path', 'Hide Academic Path')">
-                            <i class="fas fa-graduation-cap"></i>
-                            <span>Academic Path</span>
-                        </button>
-                    </div>
-
-                    <div id="eduDetails" class="toggle-panel">
-                        <div class="edu-item">
-                            <span><strong>10th Grade</strong> · Udayachal High School</span>
-                            <span class="score">91%</span>
-                        </div>
-                        <div class="edu-item">
-                            <span><strong>12th Grade</strong> · Matunga Pioneer College</span>
-                            <span class="score">71%</span>
-                        </div>
-                    </div>
                 </div>
 
-                <div class="panel panel-accent">
-                    <h3>Career Goals</h3>
+                <div class="panel">
+                    <h3>What I’m aiming for</h3>
                     <p>
-                        My goal is to bridge the gap between complex data and practical human solutions. I aim to
-                        deepen my expertise in Machine Learning architectures, scalable software engineering, and
-                        applied AI systems—while contributing to open-source initiatives that improve global
-                        accessibility and real-world impact.
+                        I want to get really solid with machine learning and practical software engineering so I can
+                        build tools people genuinely find helpful—and eventually contribute to open-source AI work that
+                        solves real everyday problems.
                     </p>
-                    <div class="meta-stats">
-                        <div class="stat-item">
-                            <span class="stat-label">Degree</span>
-                            <span class="stat-value">B.Tech AI &amp; DS</span>
+                    <div class="meta-row">
+                        <div>
+                            <span class="meta-label">Degree</span>
+                            <span class="meta-value">AI &amp; DS</span>
                         </div>
-                        <div class="stat-item">
-                            <span class="stat-label">Year</span>
-                            <span class="stat-value">3rd Year</span>
+                        <div>
+                            <span class="meta-label">Year</span>
+                            <span class="meta-value">3rd Year</span>
                         </div>
-                        <div class="stat-item">
-                            <span class="stat-label">Location</span>
-                            <span class="stat-value">Mumbai</span>
+                        <div>
+                            <span class="meta-label">City</span>
+                            <span class="meta-value">Mumbai</span>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 02. PROJECTS (Separate Section) -->
-        <section id="projects" class="section-block">
-            <div class="section-heading">
-                <span class="section-label">02 / Featured Work</span>
-                <h2>
-                    <span class="icon-box section-icon"><i class="fas fa-code-branch"></i></span>
-                    <span>Projects</span>
-                </h2>
-            </div>
-
-            <div class="project-grid">
-                <article class="project-tile">
-                    <div class="project-top">
-                        <span class="icon-box project-icon"><i class="fas fa-plane-departure"></i></span>
-                        <span class="project-tag">Streamlit · Plotly</span>
-                    </div>
-                    <h3>Flight Price Analyser</h3>
-                    <p class="project-desc">Analyzes and compares domestic flight fare trends across airlines, routes, stops, and booking windows with interactive visualizations.</p>
-                    <div class="project-actions">
-                        <a href="https://flight-prices-analyser-cnatvvtv9up3npztxggjpu.streamlit.app/" target="_blank" rel="noopener noreferrer" class="primary-btn small-btn">
-                            <i class="fas fa-external-link-alt"></i>
-                            <span>Live Demo</span>
-                        </a>
-                        <a href="https://github.com/rameshaarya25/Flight-Prices-Analyser" target="_blank" rel="noopener noreferrer" class="ghost-btn small-btn">
-                            <i class="fab fa-github"></i>
-                            <span>Code</span>
-                        </a>
-                        <button type="button" class="ghost-btn small-btn" onclick="toggleSection('demoFlight', this, 'Preview', 'Hide Preview')">
-                            <i class="fas fa-play-circle"></i>
-                            <span>Preview</span>
-                        </button>
-                    </div>
-                    <div id="demoFlight" class="toggle-media">
-                        <img src="flight_demo.gif" alt="Flight Price Analyser Demo" class="cert-img">
-                    </div>
-                </article>
-
-                <article class="project-tile">
-                    <div class="project-top">
-                        <span class="icon-box project-icon"><i class="fas fa-chart-line"></i></span>
-                        <span class="project-tag">Streamlit · yfinance</span>
-                    </div>
-                    <h3>Stock Market Intelligence</h3>
-                    <p class="project-desc">Tracks 15 major NSE-listed Indian companies with moving averages, RSI, volatility analysis, and automated market insights.</p>
-                    <div class="project-actions">
-                        <a href="https://stock-market-intelligence-9jqvedale5zegsbdjvjtf4.streamlit.app/" target="_blank" rel="noopener noreferrer" class="primary-btn small-btn">
-                            <i class="fas fa-external-link-alt"></i>
-                            <span>Live Demo</span>
-                        </a>
-                        <a href="https://github.com/rameshaarya25/Stock-Market-Intelligence" target="_blank" rel="noopener noreferrer" class="ghost-btn small-btn">
-                            <i class="fab fa-github"></i>
-                            <span>Code</span>
-                        </a>
-                        <button type="button" class="ghost-btn small-btn" onclick="toggleSection('demoStock', this, 'Preview', 'Hide Preview')">
-                            <i class="fas fa-play-circle"></i>
-                            <span>Preview</span>
-                        </button>
-                    </div>
-                    <div id="demoStock" class="toggle-media">
-                        <img src="stock_demo.gif" alt="Stock Market Intelligence Demo" class="cert-img">
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <!-- 03. SKILLS -->
+        <!-- SKILLS -->
         <section id="skills" class="section-block">
-            <div class="section-heading">
-                <span class="section-label">03 / Stack</span>
-                <h2>
-                    <span class="icon-box section-icon"><i class="fas fa-tools"></i></span>
-                    <span>Technical Toolkit</span>
-                </h2>
-            </div>
+            <h2 class="section-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                <span>Technical Toolkit</span>
+            </h2>
 
-            <div class="skills-wrapper">
-                <div class="skill-category">
+            <div class="skills-grid">
+                <div class="skill-box">
                     <h3>Programming &amp; Web</h3>
-                    <div class="chip-list">
+                    <div class="chips">
                         <span class="chip">C</span>
                         <span class="chip">C++</span>
                         <span class="chip">Python</span>
@@ -201,9 +775,9 @@
                         <span class="chip">Streamlit</span>
                     </div>
                 </div>
-                <div class="skill-category">
+                <div class="skill-box">
                     <h3>Design &amp; Engineering Tools</h3>
-                    <div class="chip-list">
+                    <div class="chips">
                         <span class="chip">AutoCAD</span>
                         <span class="chip">Tinkercad</span>
                         <span class="chip">Canva</span>
@@ -214,227 +788,63 @@
             </div>
         </section>
 
-        <!-- 04. CERTIFICATIONS -->
-        <section id="achievements" class="section-block">
-            <div class="section-heading">
-                <span class="section-label">04 / Credentials</span>
-                <h2>
-                    <span class="icon-box section-icon"><i class="fas fa-award"></i></span>
-                    <span>Certifications &amp; Milestones</span>
-                </h2>
-            </div>
+        <!-- CERTIFICATIONS -->
+        <section id="certifications" class="section-block">
+            <h2 class="section-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                <span>Certifications &amp; Milestones</span>
+            </h2>
 
-            <div class="cert-timeline">
-                <div class="timeline-item">
-                    <div class="milestone-dot"></div>
-                    <div class="timeline-content">
-                        <div class="cert-header">
-                            <span class="icon-box cert-icon"><i class="fas fa-code"></i></span>
+            <div class="cert-list">
+                <div class="cert-card">
+                    <div class="cert-head">
+                        <div class="cert-head-left">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
                             <div class="cert-info">
                                 <h3>Data Structures &amp; Algorithms using Java</h3>
-                                <span class="cert-meta">Infosys Springboard · Nov 2026</span>
+                                <span>Infosys Springboard · Nov 2026</span>
                             </div>
                         </div>
-                        <button type="button" class="ghost-btn small-btn" onclick="toggleSection('certDSA', this, 'View Certificate', 'Hide Certificate')">
-                            <span>View Certificate</span>
-                        </button>
-                        <div id="certDSA" class="toggle-media">
-                            <img src="DSA_java.png" alt="Infosys Springboard DSA using Java Certificate" class="cert-img">
-                        </div>
+                        <button type="button" class="btn-secondary btn-sm" onclick="toggleMedia('certDSA', this, 'View Certificate', 'Hide Certificate')">View Certificate</button>
+                    </div>
+                    <div id="certDSA" class="media-wrap">
+                        <img src="DSA_java.png" alt="Infosys Springboard DSA using Java Certificate">
                     </div>
                 </div>
 
-                <div class="timeline-item">
-                    <div class="milestone-dot"></div>
-                    <div class="timeline-content">
-                        <div class="cert-header">
-                            <span class="icon-box cert-icon"><i class="fas fa-robot"></i></span>
+                <div class="cert-card">
+                    <div class="cert-head">
+                        <div class="cert-head-left">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="10" x="3" y="11" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><path d="M8 16h.01"/><path d="M16 16h.01"/></svg>
                             <div class="cert-info">
                                 <h3>Robotics Course</h3>
-                                <span class="cert-meta">MyCaptain · Oct 2026</span>
+                                <span>MyCaptain · Oct 2026</span>
                             </div>
                         </div>
-                        <button type="button" class="ghost-btn small-btn" onclick="toggleSection('certRobotics', this, 'View Certificate', 'Hide Certificate')">
-                            <span>View Certificate</span>
-                        </button>
-                        <div id="certRobotics" class="toggle-media">
-                            <img src="robotics_cert.jpg.jpeg" alt="MyCaptain Robotics Course Certificate" class="cert-img">
-                        </div>
+                        <button type="button" class="btn-secondary btn-sm" onclick="toggleMedia('certRobotics', this, 'View Certificate', 'Hide Certificate')">View Certificate</button>
+                    </div>
+                    <div id="certRobotics" class="media-wrap">
+                        <img src="robotics_cert.jpg.jpeg" alt="MyCaptain Robotics Course Certificate">
                     </div>
                 </div>
 
-                <div class="timeline-item">
-                    <div class="milestone-dot"></div>
-                    <div class="timeline-content">
-                        <div class="cert-header">
-                            <span class="icon-box cert-icon"><i class="fas fa-brain"></i></span>
+                <div class="cert-card">
+                    <div class="cert-head">
+                        <div class="cert-head-left">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/></svg>
                             <div class="cert-info">
                                 <h3>Artificial Intelligence Course</h3>
-                                <span class="cert-meta">Course Certification</span>
+                                <span>Course Certification</span>
                             </div>
                         </div>
-                        <button type="button" class="ghost-btn small-btn" onclick="toggleSection('certAI', this, 'View Certificate', 'Hide Certificate')">
-                            <span>View Certificate</span>
-                        </button>
-                        <div id="certAI" class="toggle-media">
-                            <img src="AI certificate.png" alt="Artificial Intelligence Course Certificate" class="cert-img">
-                        </div>
+                        <button type="button" class="btn-secondary btn-sm" onclick="toggleMedia('certAI', this, 'View Certificate', 'Hide Certificate')">View Certificate</button>
+                    </div>
+                    <div id="certAI" class="media-wrap">
+                        <img src="AI certificate.png" alt="Artificial Intelligence Course Certificate">
                     </div>
                 </div>
 
-                <div class="timeline-item">
-                    <div class="milestone-dot"></div>
-                    <div class="timeline-content">
-                        <div class="cert-header">
-                            <span class="icon-box cert-icon"><i class="fas fa-square-root-variable"></i></span>
-                            <div class="cert-info">
-                                <h3>MATLAB Course (2 Hours)</h3>
-                                <span class="cert-meta">MathWorks</span>
-                            </div>
-                        </div>
-                        <button type="button" class="ghost-btn small-btn" onclick="toggleSection('certMat', this, 'View Certificate', 'Hide Certificate')">
-                            <span>View Certificate</span>
-                        </button>
-                        <div id="certMat" class="toggle-media">
-                            <img src="matlab_cert.png" alt="MATLAB Certificate" class="cert-img">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="milestone-dot"></div>
-                    <div class="timeline-content">
-                        <div class="cert-header">
-                            <span class="icon-box cert-icon"><i class="fas fa-certificate"></i></span>
-                            <div class="cert-info">
-                                <h3>IIT Bombay Spoken Tutorial (C)</h3>
-                                <span class="cert-meta">IIT Bombay</span>
-                            </div>
-                        </div>
-                        <button type="button" class="ghost-btn small-btn" onclick="toggleSection('certC', this, 'View Certificate', 'Hide Certificate')">
-                            <span>View Certificate</span>
-                        </button>
-                        <div id="certC" class="toggle-media">
-                            <img src="c_cert.png" alt="C Certificate" class="cert-img">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 05. ACADEMICS -->
-        <section id="academics" class="section-block">
-            <div class="section-heading">
-                <span class="section-label">05 / Records</span>
-                <h2>
-                    <span class="icon-box section-icon"><i class="fas fa-file-invoice"></i></span>
-                    <span>Academic Marksheets &amp; Results</span>
-                </h2>
-            </div>
-
-            <div class="achievement-grid">
-                <div class="ach-box">
-                    <p>10th Grade Marksheet</p>
-                    <button type="button" class="ghost-btn full-btn" onclick="toggleSection('mark10', this, 'View Result', 'Hide Result')">
-                        <span>View Result</span>
-                    </button>
-                    <div id="mark10" class="toggle-media">
-                        <img src="10th_marksheet.png" alt="10th Marksheet" class="cert-img">
-                    </div>
-                </div>
-                <div class="ach-box">
-                    <p>12th Grade Marksheet</p>
-                    <button type="button" class="ghost-btn full-btn" onclick="toggleSection('mark12', this, 'View Result', 'Hide Result')">
-                        <span>View Result</span>
-                    </button>
-                    <div id="mark12" class="toggle-media">
-                        <img src="12th_marksheet.png" alt="12th Marksheet" class="cert-img">
-                    </div>
-                </div>
-                <div class="ach-box">
-                    <p>Semester 1 Result</p>
-                    <button type="button" class="ghost-btn full-btn" onclick="toggleSection('sem1Result', this, 'View Result', 'Hide Result')">
-                        <span>View Result</span>
-                    </button>
-                    <div id="sem1Result" class="toggle-media">
-                        <img src="sem1_result.png" alt="Semester 1 Result" class="cert-img">
-                    </div>
-                </div>
-                <div class="ach-box">
-                    <p>Semester 2 Result</p>
-                    <button type="button" class="ghost-btn full-btn" onclick="toggleSection('sem2Result', this, 'View Result', 'Hide Result')">
-                        <span>View Result</span>
-                    </button>
-                    <div id="sem2Result" class="toggle-media">
-                        <img src="sem2_result.png.jpeg" alt="Semester 2 Result" class="cert-img">
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 06. PERSONAL INTERESTS (Separate Section) -->
-        <section id="interests" class="section-block">
-            <div class="section-heading">
-                <span class="section-label">06 / Beyond Code</span>
-                <h2>
-                    <span class="icon-box section-icon"><i class="fas fa-lightbulb"></i></span>
-                    <span>Personal Interests</span>
-                </h2>
-            </div>
-
-            <div class="interests-grid">
-                <div class="interest-card">
-                    <span class="icon-box interest-icon"><i class="fas fa-comments"></i></span>
-                    <h3>Communication &amp; Debating</h3>
-                    <p>Articulating ideas clearly, structuring arguments, and engaging in constructive technical and non-technical discussions.</p>
-                </div>
-                <div class="interest-card">
-                    <span class="icon-box interest-icon"><i class="fas fa-dumbbell"></i></span>
-                    <h3>Martial Arts</h3>
-                    <p>Building focus, consistency, and mental discipline through dedicated practice and physical conditioning.</p>
-                </div>
-                <div class="interest-card">
-                    <span class="icon-box interest-icon"><i class="fas fa-puzzle-piece"></i></span>
-                    <h3>Logical Problem Solving</h3>
-                    <p>Breaking down complex problems systematically into clear, actionable steps.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- 07. CONTACT -->
-        <footer id="contact" class="section-block contact-section">
-            <span class="section-label">07 / Contact</span>
-            <h2>Let’s Connect</h2>
-            <p class="contact-sub">Open to internships, data science collaborations, and project feedback.</p>
-            <div class="social-links">
-                <a href="https://github.com/rameshaarya25" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                    <i class="fab fa-github"></i>
-                </a>
-                <a href="mailto:ramesh.aarya25@sakec.ac.in" aria-label="Email">
-                    <i class="fas fa-envelope"></i>
-                </a>
-                <a href="https://www.linkedin.com/in/aarya-pokharkar-7b076a429?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                    <i class="fab fa-linkedin-in"></i>
-                </a>
-            </div>
-        </footer>
-
-    </main>
-
-    <script>
-        function toggleSection(id, btn, showLabel, hideLabel) {
-            const el = document.getElementById(id);
-            if (!el) return;
-
-            const isOpen = el.classList.toggle("is-open");
-            if (btn) {
-                btn.setAttribute("aria-expanded", String(isOpen));
-                const textSpan = btn.querySelector("span");
-                if (textSpan && showLabel && hideLabel) {
-                    textSpan.textContent = isOpen ? hideLabel : showLabel;
-                }
-            }
-        }
-    </script>
-</body>
-</html>
+                <div class="cert-card">
+                    <div class="cert-head">
+                        <div class="cert-head-left">
+                            <svg viewBox="0 0
